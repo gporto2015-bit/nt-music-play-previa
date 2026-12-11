@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NT Music Play · Proposta para a Gravadora Novo Tempo</title>
+<meta name="description" content="Não é sair do YouTube. É ter um segundo caixa que o YouTube não paga. Proposta de plataforma própria para a Gravadora Novo Tempo.">
+<meta name="theme-color" content="#0A111F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NT Music Play · a casa da família adventista">
+<meta property="og:description" content="Proposta de plataforma própria para a Gravadora Novo Tempo: o YouTube continua sendo a vitrine, e o app vira um segundo caixa.">
+<meta property="og:image" content="https://gporto2015-bit.github.io/nt-music-play-previa/apresentacao/img/og.jpg">
+<meta property="og:url" content="https://gporto2015-bit.github.io/nt-music-play-previa/apresentacao/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo-novotempo.png">
+<link rel="apple-touch-icon" href="img/logo-novotempo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0A111F;--bg2:#0E1729;--sf:#131E32;--sf2:#18253D;--ln:rgba(255,255,255,.08);--ln2:rgba(255,255,255,.14);--ink:#fff;--mut:#94A3B8;--soft:#c7d6ee;--nt:#00529B;--blue:#1A73E8;--gold:#F5A623;--ok:#10B981;--hd:'Plus Jakarta Sans',Inter,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+section{padding:72px 0;border-top:1px solid var(--ln)}
+h1,h2,h3{font-family:var(--hd);margin:0;letter-spacing:-.02em;line-height:1.15}
+h2{font-size:clamp(28px,6vw,42px);margin-bottom:14px}
+h3{font-size:19px}
+.eyebrow{font:700 12px/1 var(--hd);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.lead{font-size:clamp(17px,3.6vw,20px);color:var(--soft);max-width:680px;margin:0 0 28px}
+.gold{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:999px;font:700 15px var(--hd);text-decoration:none;border:0;cursor:pointer}
+.btn.pri{background:linear-gradient(180deg,#F8B53A,#E59400);color:#1b1100;box-shadow:0 8px 26px rgba(245,166,35,.28)}
+.btn.sec{background:transparent;color:#fff;border:1px solid var(--ln2)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+
+/* topo */
+.top{position:sticky;top:0;z-index:20;background:rgba(10,17,31,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;padding-top:env(safe-area-inset-top)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:30px;width:auto}
+.wm{font:800 14px/1 var(--hd);letter-spacing:.12em}
+.wm b{color:var(--gold)}
+.share{font:600 14px Inter;padding:9px 15px;border-radius:999px;background:var(--sf2);border:1px solid var(--ln2);color:#fff;cursor:pointer}
+
+/* capa */
+.hero{padding:56px 0 64px;border:0;background:radial-gradient(ellipse 80% 60% at 70% 20%,rgba(26,115,232,.28),transparent 70%),radial-gradient(ellipse 50% 40% at 10% 90%,rgba(245,166,35,.10),transparent 70%)}
+.hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(36px,8.4vw,62px);margin:6px 0 20px}
+.hero .logo{height:64px;width:auto;margin-bottom:22px}
+.quote{font:600 clamp(18px,4vw,22px)/1.45 var(--hd);border-left:3px solid var(--gold);padding:4px 0 4px 18px;margin:0 0 30px;color:#fff}
+.phone{border-radius:34px;padding:9px;background:linear-gradient(160deg,#2a3a58,#0b1322);box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06) inset}
+.phone img{border-radius:26px;width:100%;height:auto;aspect-ratio:390/844;object-fit:cover}
+.hero .phone{max-width:300px;margin:0 auto;transform:rotate(2deg)}
+
+/* objeção */
+.chat{background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:22px;max-width:560px}
+.bub{background:#1f2b42;border-radius:16px 16px 16px 4px;padding:10px 14px;margin:0 0 8px;width:fit-content;max-width:92%;font-size:15px;color:#e2e8f0}
+.ans{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:22px}
+.card p{margin:8px 0 0;color:var(--soft);font-size:15px}
+.card .n{font:800 13px var(--hd);color:var(--gold);letter-spacing:.1em}
+.big{font:800 clamp(24px,5.4vw,34px)/1.2 var(--hd);margin:40px 0 0;max-width:760px}
+
+/* vitrine x casa */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.vs .card h3{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.vs ul{margin:0;padding:0;list-style:none}
+.vs li{padding:9px 0;border-top:1px solid var(--ln);color:var(--soft);font-size:15px}
+.vs li:first-child{border-top:0}
+.vs .app{background:linear-gradient(160deg,#10305e,#0f1d36);border-color:rgba(245,166,35,.35)}
+.tag{font:700 11px var(--hd);letter-spacing:.08em;padding:4px 9px;border-radius:999px;background:var(--sf2);color:var(--mut)}
+.tag.g{background:rgba(245,166,35,.16);color:var(--gold)}
+
+/* diferenciais */
+.dif{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:44px 0;border-top:1px solid var(--ln)}
+.dif:first-of-type{border-top:0}
+.dif .phone{max-width:270px;margin:0 auto}
+.dif.rev .txt{order:2}
+.dif .num{font:800 54px/1 var(--hd);color:rgba(245,166,35,.22);margin-bottom:6px}
+.dif h3{font-size:clamp(22px,4.6vw,28px);margin-bottom:12px}
+.dif p{color:var(--soft);margin:0 0 12px}
+.dif ul{margin:0;padding-left:18px;color:var(--soft)}
+.dif li{margin:6px 0}
+.wide{border-radius:20px;overflow:hidden;border:1px solid var(--ln2);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px}
+
+/* galeria */
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 22px 18px;margin:0 -22px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{margin:0;flex:0 0 220px;scroll-snap-align:center}
+.gal figcaption{font-size:13.5px;color:var(--mut);margin-top:10px;text-align:center}
+.hint{font-size:13px;color:var(--mut);margin:-10px 0 14px}
+
+/* produtos */
+.prods{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.prods .card h3{font-size:17px}
+.prods .card .ic{font-size:24px;margin-bottom:8px}
+.price{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.price span{background:var(--sf);border:1px solid var(--ln2);border-radius:14px;padding:10px 14px;font-size:14px;color:var(--soft)}
+.price b{color:#fff;font-family:var(--hd)}
+
+/* fases */
+.fases{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative}
+.fase{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:22px;position:relative}
+.fase .ph{display:inline-block;font:800 12px var(--hd);letter-spacing:.12em;color:#1b1100;background:var(--gold);padding:5px 11px;border-radius:999px;margin-bottom:12px}
+.fase p{color:var(--soft);font-size:15px;margin:8px 0 0}
+.bar{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;font-size:13px;color:var(--mut)}
+.bar>div{background:var(--bg2);border-radius:12px;padding:10px 12px}
+.meter{height:8px;border-radius:99px;background:#24324d;margin-top:8px;overflow:hidden;display:flex}
+.meter i{display:block;height:100%}
+.meter .y{background:#e74c3c}.meter .a{background:var(--gold)}
+.note{font-size:14px;color:var(--mut);margin-top:16px}
+
+/* campanha */
+.steps{counter-reset:s;display:grid;gap:12px}
+.step{display:grid;grid-template-columns:52px 1fr;gap:16px;background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:18px 20px}
+.step:before{counter-increment:s;content:counter(s);width:44px;height:44px;border-radius:14px;background:linear-gradient(160deg,#1A73E8,#00529B);display:grid;place-items:center;font:800 19px var(--hd)}
+.step p{margin:4px 0 0;color:var(--soft);font-size:15px}
+
+/* números */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.kpi{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:22px}
+.kpi .v{font:800 clamp(30px,6vw,40px)/1.1 var(--hd)}
+.kpi .l{color:var(--mut);font-size:14px;margin-top:6px}
+.kpi.hl{background:linear-gradient(160deg,#0f3a2c,#0d1f1a);border-color:rgba(16,185,129,.35)}
+.kpi.hl .v{color:#34d399}
+.est{display:inline-block;font:700 12px var(--hd);letter-spacing:.08em;color:var(--gold);border:1px solid rgba(245,166,35,.4);border-radius:999px;padding:5px 11px;margin-bottom:16px}
+
+/* fechamento */
+.close{text-align:center;background:radial-gradient(ellipse 70% 70% at 50% 0%,rgba(26,115,232,.25),transparent 70%)}
+.close .logo{height:70px;width:auto;margin:0 auto 22px}
+.close .big{margin:0 auto 30px}
+.close .btns{justify-content:center}
+footer{padding:28px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--ln);color:var(--mut);font-size:13px;text-align:center}
+
+@media (max-width:760px){
+  section{padding:56px 0}
+  .hero{padding:34px 0 50px}
+  .hero .grid{grid-template-columns:1fr;gap:34px}
+  .hero .phone{max-width:240px}
+  .ans,.vs,.prods,.fases,.nums,.bar{grid-template-columns:1fr}
+  .dif{grid-template-columns:1fr;gap:26px;padding:36px 0}
+  .dif.rev .txt{order:0}
+  .dif .phone{max-width:230px}
+  .mini{grid-template-columns:1fr 1fr}
+  .wm{font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#inicio"><img src="img/logo-novotempo.png" alt="Novo Tempo"><span class="wm">NT <b>MUSIC</b> PLAY</span></a>
+  <button class="share" id="share">Compartilhar</button>
+</div></header>
+
+<!-- CAPA -->
+<section class="hero" id="inicio"><div class="wrap grid">
+  <div>
+    <img class="logo" src="img/logo-novotempo.png" alt="Novo Tempo">
+    <div class="eyebrow">Proposta para a Gravadora Novo Tempo</div>
+    <h1>A casa da família adventista, <span class="gold">sem sair do YouTube.</span></h1>
+    <p class="quote">"Não é sair do YouTube. É ter um segundo caixa que o YouTube não paga."</p>
+    <div class="btns">
+      <a class="btn pri" href="../demo/">▶ Abrir o app de demonstração</a>
+      <a class="btn sec" href="#diferenciais">Ver os argumentos</a>
+    </div>
+  </div>
+  <div class="phone"><img src="img/home.jpg" alt="Tela inicial do NT Music Play" fetchpriority="high"></div>
+</div></section>
+
+<!-- OBJEÇÃO -->
+<section id="duvida"><div class="wrap">
+  <div class="eyebrow">A dúvida que todo mundo tem</div>
+  <h2>"Sair do YouTube seria um tiro no pé."</h2>
+  <p class="lead">É verdade. E não é isso que estamos propondo. A dúvida que ouvimos foi esta:</p>
+  <div class="chat">
+    <div class="bub">eles PRECISAM postar isso no youtube e no spotify</div>
+    <div class="bub">pq é de lá que vem o sustento da rede</div>
+    <div class="bub">quanto mais visualizações mais grana eles ganham</div>
+    <div class="bub">então sair do youtube pra uma plataforma própria é um tiro no pé</div>
+  </div>
+  <div class="ans">
+    <div class="card"><div class="n">1</div><h3>O YouTube continua</h3><p>Os vídeos, os clipes e a receita de visualizações continuam entrando. Nada é desligado.</p></div>
+    <div class="card"><div class="n">2</div><h3>O app vende outra coisa</h3><p>Playbacks, Modo Igreja, lançamentos antecipados, lives, loja e planos. Receita nova, não desviada.</p></div>
+    <div class="card"><div class="n">3</div><h3>O YouTube vira funil</h3><p>"O playback desta música está no app." Cada vídeo leva o fã mais engajado para dentro de casa.</p></div>
+  </div>
+  <p class="big">A tese é <span class="gold">faturar em todas</span>: o YouTube é a vitrine, e o app é a casa.</p>
+</div></section>
+
+<!-- VITRINE x CASA -->
+<section id="vitrine"><div class="wrap">
+  <div class="eyebrow">Papéis diferentes</div>
+  <h2>Vitrine e casa</h2>
+  <p class="lead">Cada plataforma faz o que sabe fazer melhor.</p>
+  <div class="vs">
+    <div class="card"><h3>YouTube e Spotify <span class="tag">VITRINE</span></h3><ul>
+      <li>Alcance e descoberta de novos ouvintes</li>
+      <li>Receita por visualização, com parte retida pela plataforma</li>
+      <li>O público pertence ao algoritmo</li>
+      <li>Anúncios e sugestões fora do controle da Novo Tempo</li>
+      <li>Nenhuma ferramenta para o ministério de louvor</li>
+    </ul></div>
+    <div class="card app"><h3>NT Music Play <span class="tag g">CASA</span></h3><ul>
+      <li>Relacionamento direto com cada pessoa e cada igreja</li>
+      <li>Assinaturas, produtos, lives, loja e parceiros</li>
+      <li>Dados próprios e notificação sem depender de alcance</li>
+      <li>Ambiente seguro, sem anúncio inadequado</li>
+      <li>Modo Igreja, hinário, playbacks e telão</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<!-- DIFERENCIAIS -->
+<section id="diferenciais"><div class="wrap">
+  <div class="eyebrow">Por que ter uma plataforma própria</div>
+  <h2>7 diferenciais</h2>
+  <p class="lead">As telas abaixo são do protótipo que já está funcionando.</p>
+
+  <div class="dif">
+    <div class="txt"><div class="num">01</div><h3>O público passa a ser da Novo Tempo</h3>
+      <p>No YouTube, quem decide quem vê o quê é o algoritmo. No app, a Novo Tempo tem o contato, os dados e a notificação de cada pessoa.</p>
+      <ul><li>Sabe quem ouve o quê, onde e quando.</li><li>Usa isso em lançamentos, eventos, campanhas e na Escola Sabatina.</li><li>Avisa todo mundo de um lançamento sem pagar por alcance.</li></ul></div>
+    <div class="phone"><img src="img/home.jpg" alt="Tela inicial com lançamentos" loading="lazy"></div>
+  </div>
+
+  <div class="dif rev">
+    <div class="txt"><div class="num">02</div><h3>Um lugar seguro para as crianças</h3>
+      <p>Muitos pais deixam os filhos no YouTube, e depois de um desenho vem qualquer coisa. Com o <b>NT Kids</b>, os pais entregam o celular sabendo que só tem conteúdo da igreja.</p>
+      <ul><li>Perfil infantil no plano Família.</li><li>Sem anúncio inadequado e sem comentário tóxico.</li><li>Tia Cecéu, Muda Tudo, histórias bíblicas e audiobooks para crianças.</li></ul></div>
+    <div class="phone"><img src="img/kids.jpg" alt="Área infantil com vídeos para crianças" loading="lazy"></div>
+  </div>
+
+  <div class="dif">
+    <div class="txt"><div class="num">03</div><h3>Atende a pessoa e atende a igreja</h3>
+      <p>O YouTube e o Spotify não têm nada para o ministério de louvor. O <b>Modo Igreja</b> monta o culto, projeta a letra no telão e passa os slides pelo celular.</p>
+      <ul><li>Ordem do culto, modelos prontos, cronômetro e sorteio.</li><li>Novo Hinário com cantado, playback, letra e partitura.</li><li>Cada igreja vira uma porta de entrada para os membros.</li></ul></div>
+    <div class="phone"><img src="img/igreja.jpg" alt="Modo Igreja com a ordem do culto" loading="lazy"></div>
+  </div>
+  <div class="wide" style="margin:0 0 8px"><img src="img/telao.jpg" alt="Letra projetada no telão da igreja" loading="lazy"></div>
+  <p class="note" style="text-align:center;margin-top:10px">O telão da igreja, controlado pelo celular do ministério de louvor.</p>
+
+  <div class="dif rev">
+    <div class="txt"><div class="num">04</div><h3>Muitos produtos num só lugar</h3>
+      <p>No YouTube existe um caixa só: a visualização. No app, a Novo Tempo vende o que quiser, do jeito que quiser.</p>
+      <ul><li>Assinaturas Individual, Família e Licença Igreja.</li><li>Playbacks, partituras e kits de ensaio por naipe.</li><li>Lives pagas, cursos, loja e edições limitadas.</li><li>Vitrine CPB e benefícios Superbom.</li></ul></div>
+    <div class="phone"><img src="img/loja.jpg" alt="Loja e planos dentro do app" loading="lazy"></div>
+  </div>
+
+  <div class="dif">
+    <div class="txt"><div class="num">05</div><h3>Funções que nenhuma outra plataforma oferece</h3>
+      <p>O ouvinte troca entre <b>Cantado</b> e <b>Playback</b> sem perder o ponto da música. Quem canta na igreja ensaia com o mesmo áudio do culto.</p>
+      <ul><li>Letra sincronizada para cantar e projetar.</li><li>Séries bíblicas, podcasts e audiobooks.</li><li>Perfis de compositores e concurso de talentos.</li></ul></div>
+    <div class="phone"><img src="img/playback.jpg" alt="Player com a troca entre Cantado e Playback" loading="lazy"></div>
+  </div>
+
+  <div class="dif rev">
+    <div class="txt"><div class="num">06</div><h3>Transição no ritmo da Novo Tempo</h3>
+      <p>Nada muda de uma vez. As outras plataformas continuam com uma parte do conteúdo, e o completo fica no app. Os Shorts, trailers e bastidores seguem atraindo gente nova.</p>
+      <ul><li>Lançamentos chegam primeiro no app.</li><li>No YouTube ficam trechos, clipes e Shorts.</li><li>Veja as 3 fases logo abaixo.</li></ul></div>
+    <div class="phone"><img src="img/shorts.jpg" alt="Shorts com trechos e bastidores" loading="lazy"></div>
+  </div>
+
+  <div class="dif">
+    <div class="txt"><div class="num">07</div><h3>Proteção contra riscos</h3>
+      <p>Se o YouTube muda as regras, desmonetiza um canal ou derruba um vídeo, hoje a Novo Tempo não tem para onde ir. Com um app próprio, o catálogo e o público continuam em casa.</p>
+      <ul><li>Regras definidas pela própria Novo Tempo.</li><li>Conteúdo sempre disponível, sem bloqueio de terceiros.</li><li>Parcerias e patrocínios negociados diretamente.</li></ul></div>
+    <div class="card" style="text-align:center;padding:34px 22px"><div style="font-size:44px">🛡️</div><h3 style="margin-top:10px">O catálogo e o público continuam da Novo Tempo</h3><p>Aconteça o que acontecer em outras plataformas.</p></div>
+  </div>
+</div></section>
+
+<!-- GALERIA -->
+<section id="app"><div class="wrap">
+  <div class="eyebrow">O app funcionando</div>
+  <h2>Toque e veja por dentro</h2>
+  <p class="lead">O protótipo é navegável. Dá para ouvir, trocar para playback, montar um culto e projetar.</p>
+  <p class="hint">Deslize para o lado →</p>
+  <div class="gal">
+    <figure><div class="phone"><img src="img/home.jpg" alt="" loading="lazy"></div><figcaption>Início</figcaption></figure>
+    <figure><div class="phone"><img src="img/playback.jpg" alt="" loading="lazy"></div><figcaption>Cantado e Playback</figcaption></figure>
+    <figure><div class="phone"><img src="img/igreja.jpg" alt="" loading="lazy"></div><figcaption>Modo Igreja</figcaption></figure>
+    <figure><div class="phone"><img src="img/kids.jpg" alt="" loading="lazy"></div><figcaption>Infantil</figcaption></figure>
+    <figure><div class="phone"><img src="img/loja.jpg" alt="" loading="lazy"></div><figcaption>Loja e planos</figcaption></figure>
+    <figure><div class="phone"><img src="img/shorts.jpg" alt="" loading="lazy"></div><figcaption>Shorts</figcaption></figure>
+  </div>
+  <div class="btns" style="margin-top:14px"><a class="btn pri" href="../demo/">▶ Abrir o app de demonstração</a></div>
+</div></section>
+
+<!-- RECEITAS -->
+<section id="receitas"><div class="wrap">
+  <div class="eyebrow">Fontes de receita</div>
+  <h2>Um segundo caixa, com várias entradas</h2>
+  <p class="lead">Tudo isso soma à receita do YouTube e do Spotify, que continua entrando.</p>
+  <div class="prods">
+    <div class="card"><div class="ic">🎧</div><h3>Assinaturas</h3><p>Individual, Família com perfil Kids e Licença Igreja.</p></div>
+    <div class="card"><div class="ic">⛪</div><h3>Licença Igreja</h3><p>Modo Igreja, telão, controle remoto e playbacks sem anúncio para cada congregação.</p></div>
+    <div class="card"><div class="ic">🎼</div><h3>Playbacks e partituras</h3><p>Venda avulsa, kits de ensaio por naipe e pacotes por álbum.</p></div>
+    <div class="card"><div class="ic">🎤</div><h3>Lives e shows</h3><p>Gravações ao vivo e DVDs em pay-per-view, com acesso antecipado para assinantes.</p></div>
+    <div class="card"><div class="ic">🛍️</div><h3>Loja e edições limitadas</h3><p>Produtos dos artistas, CPB e itens exclusivos de cada lançamento.</p></div>
+    <div class="card"><div class="ic">🤝</div><h3>Parceiros</h3><p>CPB, Superbom e outros parceiros com espaço de divulgação dentro do app.</p></div>
+    <div class="card"><div class="ic">⭐</div><h3>Área de membros</h3><p>Conteúdo exclusivo dos artistas da casa para os fãs mais próximos.</p></div>
+    <div class="card"><div class="ic">🎓</div><h3>Cursos</h3><p>Canto, ministério de louvor, instrumentos e técnica vocal.</p></div>
+    <div class="card"><div class="ic">🏢</div><h3>Licenciamento</h3><p>Catálogo licenciado para empresas, escolas e instituições.</p></div>
+  </div>
+  <div class="price">
+    <span>Gratuito <b>R$ 0</b></span>
+    <span>Individual <b>R$ 14,90/mês</b></span>
+    <span>Família <b>R$ 24,90/mês</b></span>
+    <span>Licença Igreja <b>R$ 49,90/mês</b></span>
+  </div>
+  <p class="note">Preços de referência usados no protótipo. Podem ser ajustados pela Novo Tempo.</p>
+</div></section>
+
+<!-- NÚMEROS -->
+<section id="numeros"><div class="wrap">
+  <div class="eyebrow">Ordem de grandeza</div>
+  <h2>Quanto isso pode representar</h2>
+  <div class="est">ESTIMATIVA · 100 MIL USUÁRIOS</div>
+  <div class="nums">
+    <div class="kpi"><div class="v">R$ 428 mil</div><div class="l">Receita estimada por mês</div></div>
+    <div class="kpi"><div class="v">R$ 315 mil</div><div class="l">Custo estimado por mês (equipe, infraestrutura, direitos e marketing)</div></div>
+    <div class="kpi hl"><div class="v">R$ 113 mil</div><div class="l">Resultado estimado por mês</div></div>
+  </div>
+  <p class="note">Números ilustrativos de um cenário com 100 mil usuários, somando assinantes pagos, igrejas e produtos. Não incluem a receita do YouTube e do Spotify, que continua. Servem para dar ordem de grandeza e precisam ser validados com os dados reais da Novo Tempo.</p>
+</div></section>
+
+<!-- FASES -->
+<section id="fases"><div class="wrap">
+  <div class="eyebrow">Transição gradual</div>
+  <h2>3 fases, sem perder o que já existe</h2>
+  <p class="lead">Em todas as fases, a receita do YouTube continua entrando.</p>
+  <div class="fases">
+    <div class="fase"><span class="ph">FASE 1</span><h3>Somar</h3><p>Tudo continua no YouTube e no Spotify. O app ganha os exclusivos: playbacks, Modo Igreja e lives.</p></div>
+    <div class="fase"><span class="ph">FASE 2</span><h3>Antecipar</h3><p>Os lançamentos saem primeiro no app, com dias de antecedência. Os conteúdos completos ficam lá, e o YouTube mostra trechos e Shorts.</p></div>
+    <div class="fase"><span class="ph">FASE 3</span><h3>Consolidar</h3><p>O YouTube fica como vitrine e funil. O catálogo completo e os extras ficam no app.</p></div>
+  </div>
+  <div class="bar">
+    <div>Fase 1<div class="meter"><i class="y" style="width:80%"></i><i class="a" style="width:20%"></i></div></div>
+    <div>Fase 2<div class="meter"><i class="y" style="width:55%"></i><i class="a" style="width:45%"></i></div></div>
+    <div>Fase 3<div class="meter"><i class="y" style="width:35%"></i><i class="a" style="width:65%"></i></div></div>
+  </div>
+  <p class="note"><span style="color:#e74c3c">■</span> Conteúdo nas plataformas externas &nbsp; <span class="gold">■</span> Conteúdo e receita no app (proporções ilustrativas)</p>
+</div></section>
+
+<!-- CAMPANHA -->
+<section id="campanha"><div class="wrap">
+  <div class="eyebrow">Campanha nacional</div>
+  <h2>Como lançar com a força da Novo Tempo</h2>
+  <p class="lead">A Novo Tempo já tem o que nenhuma startup tem: artistas, TV, rádio e igrejas no Brasil inteiro.</p>
+  <div class="steps">
+    <div class="step"><div><h3>Pré-lançamento com as igrejas</h3><p>Licença Igreja grátis por 3 meses para os ministérios de louvor, apresentada pelas associações. É o público mais fiel.</p></div></div>
+    <div class="step"><div><h3>Lançamento com os cantores da casa</h3><p>Cada artista lança um single primeiro no app, com 48 horas de exclusividade, e divulga nas redes dele.</p></div></div>
+    <div class="step"><div><h3>Influencers e criadores adventistas</h3><p>Código de convite e ranking de quem traz mais gente para o app.</p></div></div>
+    <div class="step"><div><h3>Momentos fortes</h3><p>Semana Santa, Natal e a gravação de um DVD ao vivo em pay-per-view.</p></div></div>
+    <div class="step"><div><h3>A força da rede</h3><p>TV, rádio, Escola Sabatina e eventos da Novo Tempo mostrando um QR code do app. No YouTube, a descrição de cada vídeo convida: "o playback desta música está no app".</p></div></div>
+  </div>
+</div></section>
+
+<!-- NT PLAY -->
+<section id="ntplay"><div class="wrap">
+  <div class="eyebrow">Somar, não competir</div>
+  <h2>E o NT Play?</h2>
+  <p class="lead">A Novo Tempo já tem o NT Play. A proposta é conversar sobre como ele está hoje e avaliar juntos se o NT Music Play entra como uma evolução dele, uma área de música dentro dele ou um app irmão que compartilha a mesma conta.</p>
+</div></section>
+
+<!-- FECHAMENTO -->
+<section class="close" id="fim"><div class="wrap">
+  <img class="logo" src="img/logo-novotempo.png" alt="Novo Tempo">
+  <p class="big">O YouTube continua sendo a vitrine.<br><span class="gold">O app vira a casa da família adventista.</span></p>
+  <div class="btns">
+    <a class="btn pri" href="../demo/">▶ Abrir o app de demonstração</a>
+    <button class="btn sec" id="share2">Compartilhar esta proposta</button>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Proposta independente apresentada à Gravadora Novo Tempo. Protótipo de demonstração, com telas e números ilustrativos.<br>As marcas Novo Tempo, CPB e Superbom pertencem aos seus donos.</div></footer>
+
+<script>
+function share(){
+  const d={title:'NT Music Play · Proposta para a Novo Tempo',text:'Não é sair do YouTube. É ter um segundo caixa que o YouTube não paga.',url:location.href.split('#')[0]};
+  if(navigator.share){navigator.share(d).catch(()=>{});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(d.url).then(()=>{const b=document.getElementById('share');const t=b.textContent;b.textContent='Link copiado';setTimeout(()=>b.textContent=t,2000);});}
+}
+document.getElementById('share').onclick=share;
+document.getElementById('share2').onclick=share;
+</script>
+</body>
+</html>
