@@ -25,39 +25,68 @@ const frame = (src, cls='') => `<iframe class="ytf ${cls}" src="${src}" title="T
 const cmd = (ifr, func, args=[]) => { try { ifr && ifr.contentWindow && ifr.contentWindow.postMessage(JSON.stringify({event:'command', func, args}), '*'); } catch(e){} };
 window.YTREF = YT;
 
-/* bloqueio detectado (CSP): passa para o modo "abrir no YouTube" */
-document.addEventListener('securitypolicyviolation', e => {
-  if (!/youtube|ytimg/.test(e.blockedURI || '') || !/frame/.test(e.violatedDirective || e.effectiveDirective || '')) return;
+/* ---- API oficial do YouTube: um único player que continua vivo entre as músicas.
+   No iPhone, o primeiro toque precisa ser no próprio vídeo; depois disso as próximas tocam sozinhas. ---- */
+let P = null, pReady = false, api = 'idle', pending = null, hintT = 0;
+function goFallback(){
   if (!YT.ok) return; YT.ok = false; layerHide(); document.querySelectorAll('.ytf').forEach(x => x.remove()); document.body.classList.add('noyt');
   if ($('#player').classList.contains('on')) renderPlayer();
-});
+}
+document.addEventListener('securitypolicyviolation', e => { if (/youtube|ytimg/.test(e.blockedURI || '')) goFallback(); });
+function loadApi(){
+  if (api !== 'idle') return; api = 'loading';
+  const sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; sc.onerror = goFallback; document.head.appendChild(sc);
+  setTimeout(() => { if (api === 'loading') goFallback(); }, 12000);
+}
+const _prevReady = window.onYouTubeIframeAPIReady;
+window.onYouTubeIframeAPIReady = () => { api = 'ready'; if (_prevReady) _prevReady(); if (pending){ const q = pending; pending = null; playIn(q.id, q.start, q.end); } };
 
-/* camada fixa do player (fica viva entre as renderizações, para o vídeo não reiniciar) */
+/* camada fixa do player */
 const phone = $('#phone');
-const layer = document.createElement('div'); layer.id = 'ytlayer'; layer.innerHTML = '<div class="ythost"></div><button class="ytx" aria-label="Fechar mini vídeo">×</button>';
+const layer = document.createElement('div'); layer.id = 'ytlayer'; layer.innerHTML = '<div class="ythost"><div id="ytp"></div></div><div class="ythint">Toque no vídeo para tocar com som</div><button class="ytx" aria-label="Fechar mini vídeo">×</button>';
 phone.appendChild(layer);
-layer.querySelector('.ytx').onclick = () => { if (S.playing) togglePlay(); layerHide(); };
+layer.querySelector('.ytx').onclick = e => { e.stopPropagation(); if (S.playing) togglePlay(); layerHide(); };
 layer.addEventListener('click', e => { if (layer.classList.contains('pip') && !e.target.closest('.ytx')) openPlayer(); });
-function layerHide(){ layer.className = ''; layer.querySelector('.ythost').innerHTML = ''; YT.key = ''; }
-function layerLoad(id, start, end){
-  YT.key = id + '@' + Math.floor(start); layer.querySelector('.ythost').innerHTML = frame(ytUrl(id, start, end));
+function layerHide(){ layer.className = ''; layer.classList.remove('hint'); try { if (P && pReady) P.pauseVideo(); } catch(e){} YT.key = ''; }
+function onState(e){
+  const st = e.data;
+  if (st === 1){ S.playing = true; layer.classList.remove('hint'); clearTimeout(hintT); }
+  else if (st === 2){ S.playing = false; }
+  else if (st === 0){ if (S.yt && YT.key){ S.t = 0; YT.key = ''; nextTrack(); return; } S.playing = false; }
+  else return;
+  document.body.classList.toggle('isplaying', S.playing); renderMini(); syncPlay();
+}
+function playIn(id, start, end){
+  YT.key = id + '@' + Math.floor(start); YT.base = ini(S.cur);
+  if (api !== 'ready'){ pending = {id, start, end}; loadApi(); layerPlace(); return; }
+  if (!P){
+    P = new window.YT.Player('ytp', {width:'100%', height:'100%', host:'https://www.youtube-nocookie.com', videoId:id,
+      playerVars:{start:Math.floor(start), end:Math.floor(end), autoplay:1, playsinline:1, controls:1, rel:0, modestbranding:1, iv_load_policy:3, fs:0},
+      events:{ onReady:ev => { pReady = true; if (P._next){ const q = P._next; P._next = null; ev.target.loadVideoById(q); } else ev.target.playVideo(); }, onStateChange:onState,
+               onError:() => toast('Este vídeo não pode tocar aqui; abra no YouTube') }});
+  } else if (pReady) P.loadVideoById({videoId:id, startSeconds:Math.floor(start), endSeconds:Math.floor(end)});
+  else P._next = {videoId:id, startSeconds:Math.floor(start), endSeconds:Math.floor(end)};
+  clearTimeout(hintT); hintT = setTimeout(() => { try { if (!P || !pReady || P.getPlayerState() !== 1) layer.classList.add('hint'); } catch(e){} }, 1800);
+  layerPlace();
 }
 function layerPlace(){
-  if (!YT.key) return;
+  if (!YT.key){ layer.classList.remove('on'); return; }
+  const hint = layer.classList.contains('hint') ? ' hint' : '';
   const pOn = $('#player').classList.contains('on'), ph = pOn && $('#player .ytph');
   if (ph){ const r = ph.getBoundingClientRect(), pr = phone.getBoundingClientRect();
-    if (r.bottom < pr.top + 60 || r.top > pr.bottom){ layer.className = 'on off'; return; }
-    layer.className = 'on full'; Object.assign(layer.style, {left:(r.left-pr.left)+'px', top:(r.top-pr.top)+'px', width:r.width+'px', height:r.height+'px'}); }
-  else if (S.tab === 'shorts' || !S.playing){ layer.className = 'on off'; }
+    if (r.bottom < pr.top + 60 || r.top > pr.bottom){ layer.className = 'on off' + hint; return; }
+    layer.className = 'on full' + hint; Object.assign(layer.style, {left:(r.left-pr.left)+'px', top:(r.top-pr.top)+'px', width:r.width+'px', height:r.height+'px'}); }
+  else if (S.tab === 'shorts' || !S.playing){ layer.className = 'on off' + hint; }
   else { layer.className = 'on pip'; layer.style.left = layer.style.top = layer.style.width = layer.style.height = ''; }
 }
 window.addEventListener('resize', layerPlace);
 new MutationObserver(layerPlace).observe($('#player'), {attributes:true, attributeFilter:['class']});
+if (YT.ok) loadApi();
 
 function stopPlayer(){ if (S.playing && S.yt) togglePlay(); if (!$('#player').classList.contains('on')) layerHide(); }
 const vidFor = f => { if (!f || f.kind || !f.v || S.src) return ''; return S.mode === 'playback' && f.pb ? f.pb : f.v; };
 
-/* ---- player: troca a capa pelo trecho em vídeo ---- */
+/* ---- player: a capa vira o vídeo oficial ---- */
 const _renderPlayer = renderPlayer;
 renderPlayer = function(){
   _renderPlayer();
@@ -72,10 +101,9 @@ renderPlayer = function(){
   const h3 = $('#player .ptitle h3'); if (h3 && !h3.querySelector('.tag.r')) h3.insertAdjacentHTML('beforeend', `<span class="tag r">TRECHO ${TRECHO_SEG}s</span>`);
   const t2 = $('#pt2'); if (t2) t2.textContent = fmt(TRECHO_SEG);
   const bd = $('#player .bd'); if (bd && !bd._yt){ bd._yt = 1; bd.addEventListener('scroll', layerPlace, {passive:true}); }
-  $('#ptrack').onclick = e => { const r = e.currentTarget.getBoundingClientRect(); S.t = Math.max(0, Math.min(TRECHO_SEG-1, (e.clientX - r.left) / r.width * TRECHO_SEG)); YT.key = ''; renderPlayer(); };
+  $('#ptrack').onclick = e => { const r = e.currentTarget.getBoundingClientRect(); S.t = Math.max(0, Math.min(TRECHO_SEG-1, (e.clientX - r.left) / r.width * TRECHO_SEG)); if (YT.ok && P && pReady && YT.key){ P.seekTo(YT.base + S.t, true); } tick(true); };
   if (YT.ok){
-    const want = id + '@';
-    if (!YT.key.startsWith(want)){ if (S.playing) layerLoad(id, start, end); else { YT.key = ''; } }
+    if (!YT.key.startsWith(id + '@') && S.playing) playIn(id, start, end);
     requestAnimationFrame(layerPlace);
   }
   tick(true);
@@ -84,7 +112,8 @@ renderPlayer = function(){
 const _tick = tick;
 tick = function(force){
   if (!S.cur || !S.yt) return _tick(force);
-  if (S.playing && !force){ S.t += .5; if (S.t >= TRECHO_SEG){ S.t = 0; YT.key = ''; nextTrack(); return; } }
+  if (YT.ok && P && pReady && YT.key){ try { const c = P.getCurrentTime(); if (c) S.t = Math.max(0, Math.min(TRECHO_SEG, c - YT.base)); } catch(e){} }
+  else if (S.playing && !force){ S.t += .5; if (S.t >= TRECHO_SEG){ S.t = 0; YT.key = ''; nextTrack(); return; } }
   const pct = Math.min(100, S.t / TRECHO_SEG * 100);
   const mb = $('#mini .bar i'); if (mb) mb.style.width = pct + '%';
   const tr = $('#ptrack'); if (tr){ tr.querySelector('i').style.width = pct + '%'; tr.querySelector('b').style.left = pct + '%'; $('#pt1').textContent = fmt(S.t); }
@@ -94,16 +123,18 @@ const _toggle = togglePlay;
 togglePlay = function(){
   if (!S.yt) return _toggle();
   S.playing = !S.playing;
-  const ifr = layer.querySelector('iframe');
-  if (S.playing){ if (ifr) cmd(ifr, 'playVideo'); else { const f = S.cur, id = vidFor(f); if (YT.ok && id){ layerLoad(id, ini(f) + Math.floor(S.t), ini(f) + TRECHO_SEG); layerPlace(); } } }
-  else if (ifr) cmd(ifr, 'pauseVideo');
+  const f = S.cur, id = vidFor(f);
+  if (YT.ok && id){
+    if (S.playing){ if (P && pReady && YT.key.startsWith(id + '@')) P.playVideo(); else playIn(id, ini(f) + Math.floor(S.t), ini(f) + TRECHO_SEG); }
+    else if (P && pReady) P.pauseVideo();
+  }
   document.body.classList.toggle('isplaying', S.playing);
-  renderMini(); syncPlay();
+  renderMini(); syncPlay(); layerPlace();
 };
 const _load = loadCur;
 loadCur = function(){ YT.key = ''; S.t = 0; _load(); document.body.classList.toggle('isplaying', S.playing); };
 const _setMode = setMode;
-setMode = function(m){ const before = S.mode; _setMode(m); if (S.mode !== before && S.yt){ YT.key = ''; renderPlayer(); } };
+setMode = function(m){ _setMode(m); };
 const _mini = renderMini;
 renderMini = function(){ _mini(); const m = $('#mini'); if (m && S.cur && !m.querySelector('.meq')) m.insertAdjacentHTML('beforeend', `<span class="meq ${S.playing?'on':''}"><i></i><i></i><i></i></span>`); document.body.classList.toggle('isplaying', !!(S.cur && S.playing)); layerPlace(); };
 
@@ -114,7 +145,7 @@ mVideo = function(id){
   const st = v.ini ?? (secs(v.dur) > 1200 ? 600 : 45), box = $('#mbox .vprev'); if (!box) return;
   stopPlayer();
   box.outerHTML = YT.ok ? `<div class="vprev ytv">${frame(ytUrl(v.v, st, st + 60, {controls:1}))}</div>` : `<div class="vprev">${cover(v.id+'m',{v:v.v,q:'maxresdefault',title:v.canal,kick:v.c,fs:20})}<a class="ytopen big" href="${watchUrl(v.v, st)}" target="_blank" rel="noopener">${ic('play','fill:#1b1100;stroke:none;width:16px;height:16px')} Ver trecho no YouTube</a></div>`;
-  const n = $('#mbox .note'); if (n) n.textContent = YT.ok ? 'Trecho oficial de 1 minuto, direto do canal da gravadora no YouTube.' : 'Este link de prévia bloqueia players externos. O botão abre o mesmo trecho no YouTube.';
+  const n = $('#mbox .note'); if (n) n.textContent = YT.ok ? 'Trecho oficial de 1 minuto, direto do canal da gravadora. No iPhone, toque no vídeo para começar.' : 'Este link de prévia bloqueia players externos. O botão abre o mesmo trecho no YouTube.';
 };
 
 /* ---- Shorts: o trecho toca quando o Short aparece na tela ---- */
@@ -137,7 +168,7 @@ shortsBind = function(){
   root.querySelectorAll('.shnote').forEach(n => n.textContent = YT.ok ? 'Trecho oficial · toque em Som para ouvir' : 'Abra o trecho no YouTube');
 };
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-act="shsound"]'); if (b) document.querySelectorAll('iframe.sh').forEach(f => cmd(f, S.shSound ? 'unMute' : 'mute'));
+  const b = e.target.closest('[data-act="shsound"]'); if (b){ setTimeout(() => { document.body.classList.toggle('shs', !!S.shSound); document.querySelectorAll('iframe.sh').forEach(f => cmd(f, S.shSound ? 'unMute' : 'mute')); if (S.shSound) toast('Som ligado. No iPhone, toque no vídeo se ele continuar mudo'); }, 0); }
   const st = e.target.closest('[data-stap]'); if (st){ const f = st.closest('.short').querySelector('iframe.sh'); if (f){ const p = st.closest('.short').classList.toggle('ytpaused'); cmd(f, p ? 'pauseVideo' : 'playVideo'); } }
   const c = e.target.closest('[data-ytclip]'); if (c){ const f = F(c.dataset.ytclip); if (f) mClip(f); }
   if (e.target.closest('[data-tab]')) setTimeout(reveal, 30);
